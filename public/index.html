@@ -238,7 +238,14 @@ img{display:block;max-width:100%}
  .cvtop{flex-direction:column;gap:6px}.cvtop p{text-align:center}
  .shead .x span{display:none}
 }
+/* continuity with the invitation card (/invite/) */
+@view-transition{navigation:auto}
+.hero .atom{view-transition-name:atom}.hero h1{view-transition-name:title}.hero .who{view-transition-name:who}
+::view-transition-group(*){animation-duration:.8s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
+.from-card .hero .in1{animation:none}.from-card .atom .r{animation:none;stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 </style>
+<script>addEventListener('pagereveal',e=>{if(e.viewTransition&&document.referrer.includes('/invite'))document.documentElement.classList.add('from-card')})</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
