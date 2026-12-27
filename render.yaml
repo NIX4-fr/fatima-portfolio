@@ -2,5 +2,5 @@ services:
   - type: web
     name: performance-portfolio
     runtime: static
-    buildCommand: ""
+    buildCommand: echo "No build step"
     staticPublishPath: ./public
